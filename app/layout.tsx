@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "OmniLink — Staffing & Recruitment Agency",
-  description:
-    "OmniLink connects top-tier talent with leading organizations. Our tailored staffing solutions streamline the hiring process, saving you time and resources.",
+  title: `${SITE.name} — ${SITE.tagline}`,
+  description: SITE.description,
 };
 
 export default function RootLayout({

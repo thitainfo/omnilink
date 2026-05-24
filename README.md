@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OmniLink — Staffing & Recruitment Agency Website
+
+A modern, fully responsive staffing and recruitment agency website built with **Next.js 16 (App Router)** and **Tailwind CSS v4**.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router) |
+| Styling | Tailwind CSS v4 |
+| Icons | Lucide React v1 + inline SVGs |
+| Font | Inter (Google Fonts) |
+| Language | TypeScript |
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+```bash
+npm run dev      # Start dev server at http://localhost:3000
+npm run build    # Production build + TypeScript check
+npm run start    # Serve production build
+npm run lint     # Run ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### `/` — Home Page
+Full-length landing page composed of the following sections (top to bottom):
+
+| Section | Description |
+|---------|-------------|
+| **Navbar** | Sticky top nav with all links + orange "Get Started" CTA; collapsible hamburger on mobile |
+| **Hero** | Headline, subtext, dual CTAs ("Start Your Search" / "Discover More"), floating team card, trusted-by logo strip |
+| **Stats + Why Choose Us** | Three stat cards (100% Clients, 100% Team Advisors, 100+ Years Experience) + benefits checklist |
+| **Services** | 6-card grid — Direct Hire, Recruitment Expertise, Temp-to-Hire, Temporary Staffing, Executive Search, Contract Staffing |
+| **Job Posts** | 4 open position cards with location, type, salary range, and skill tags |
+| **Team** | 3 team member cards with avatar, role, and social icon buttons |
+| **Blog** | 3 article cards with category badge, date, author, excerpt, and "Read More" link |
+| **Newsletter** | Email subscribe form with loading spinner and success confirmation state |
+| **Footer** | 4-column dark footer — brand, quick links, company links, contact info + social icons |
+
+### `/contact` — Contact Page
+| Section | Description |
+|---------|-------------|
+| **Page Header** | Title + breadcrumb navigation |
+| **Contact Info** | Phone and email cards with orange icon backgrounds |
+| **Contact Form** | First/last name, email, phone, subject, message — with loading and success states |
+| **Map** | Inline SVG office location map placeholder |
+| **Newsletter + Footer** | Shared with home page |
+
+---
+
+## Project Structure
+
+```
+omnilink/
+├── app/
+│   ├── layout.tsx          # Root layout, metadata
+│   ├── globals.css         # Tailwind v4 config + Inter font import
+│   ├── page.tsx            # Home page
+│   └── contact/
+│       └── page.tsx        # Contact page
+├── components/
+│   ├── Navbar.tsx          # Sticky nav (client component)
+│   ├── Hero.tsx            # Hero + logo strip
+│   ├── Stats.tsx           # Stats cards + Why Choose Us
+│   ├── Services.tsx        # Services grid
+│   ├── Jobs.tsx            # Job listings grid
+│   ├── Team.tsx            # Team member cards
+│   ├── Blog.tsx            # Blog post cards
+│   ├── Newsletter.tsx      # Email subscribe (client component)
+│   ├── ContactForm.tsx     # Contact form (client component)
+│   └── Footer.tsx          # Site footer
+└── public/                 # Static assets
+```
+
+---
+
+## Design System
+
+| Token | Value |
+|-------|-------|
+| Primary / CTA | `#F97316` (orange-500) |
+| Primary Hover | `#EA6C0A` (orange-600) |
+| Background Alt | `#F8F9FA` (alternating sections) |
+| Footer / Dark | `gray-900` |
+| Heading Text | `gray-900` |
+| Body Text | `gray-500` |
+| Border Radius | `rounded-md` (inputs/buttons), `rounded-2xl` (cards) |
+
+### Reusable Patterns
+
+**Badge:**
+```html
+<span class="inline-block bg-orange-100 text-orange-600 text-sm font-medium px-4 py-1.5 rounded-full">
+  Label
+</span>
+```
+
+**Primary Button:**
+```html
+<button class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-md transition-colors duration-150">
+  CTA Text →
+</button>
+```
+
+**Outline Button:**
+```html
+<button class="border-2 border-gray-900 hover:bg-gray-900 hover:text-white font-semibold px-6 py-3 rounded-md transition-colors duration-150">
+  Secondary CTA →
+</button>
+```
+
+---
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# Build for production
+npm run build
+
+# Preview production build locally
+npm run start
+```
+
+The easiest way to deploy is via the [Vercel Platform](https://vercel.com/new). Connect your Git repository and Vercel will auto-detect Next.js and deploy on every push.
